@@ -1,453 +1,494 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bo Pang — Landscape Architecture Researcher</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --black: #1d1d1f; --gray-dark: #424245; --gray-mid: #6e6e73;
-    --gray-light: #86868b; --gray-bg: #f5f5f7; --white: #ffffff;
-    --accent: #0071e3; --accent-hover: #0077ED;
-    --section-pad: clamp(80px, 10vw, 140px);
-    --content-width: 780px; --wide-width: 1080px;
-  }
-  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-  body { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--black); background: var(--white); line-height: 1.6; font-size: 17px; overflow-x: hidden; }
-
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.82); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.06); }
-  nav .nav-inner { max-width: var(--wide-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 32px; }
-  nav .nav-name { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--black); text-decoration: none; }
-  nav .nav-links { display: flex; gap: 32px; list-style: none; }
-  nav .nav-links a { font-size: 13px; font-weight: 500; color: var(--gray-mid); text-decoration: none; letter-spacing: 0.02em; text-transform: uppercase; transition: color 0.2s; }
-  nav .nav-links a:hover { color: var(--black); }
-  .hamburger { display: none; background: none; border: none; cursor: pointer; width: 28px; height: 20px; position: relative; z-index: 200; }
-  .hamburger span { display: block; width: 100%; height: 2px; background: var(--black); position: absolute; left: 0; transition: all 0.3s; }
-  .hamburger span:nth-child(1) { top: 0; } .hamburger span:nth-child(2) { top: 9px; } .hamburger span:nth-child(3) { top: 18px; }
-
-  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 32px 80px; position: relative; }
-  .hero-overline { font-size: 14px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-light); margin-bottom: 20px; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
-  .hero h1 { font-family: 'Newsreader', Georgia, serif; font-size: clamp(44px, 7vw, 80px); font-weight: 400; line-height: 1.08; letter-spacing: -0.03em; color: var(--black); max-width: 900px; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
-  .hero p { font-size: clamp(16px, 2vw, 20px); color: var(--gray-mid); max-width: 580px; margin-top: 28px; line-height: 1.65; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
-  .hero-cta { margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 13px 28px; border-radius: 980px; font-size: 15px; font-weight: 500; text-decoration: none; transition: all 0.25s; cursor: pointer; }
-  .btn-primary { background: var(--accent); color: #fff; border: none; }
-  .btn-primary:hover { background: var(--accent-hover); transform: scale(1.04); }
-  .btn-secondary { background: transparent; color: var(--accent); border: 1.5px solid rgba(0,113,227,0.3); }
-  .btn-secondary:hover { border-color: var(--accent); background: rgba(0,113,227,0.04); }
-  .btn svg { width: 16px; height: 16px; }
-  .scroll-hint { position: absolute; bottom: 36px; opacity: 0; animation: fadeUp 0.8s 1.2s forwards; }
-  .scroll-hint span { display: block; width: 24px; height: 40px; border: 2px solid var(--gray-light); border-radius: 12px; position: relative; }
-  .scroll-hint span::after { content: ''; width: 4px; height: 8px; border-radius: 2px; background: var(--gray-light); position: absolute; top: 6px; left: 50%; transform: translateX(-50%); animation: scrollDot 1.8s infinite; }
-
-  section { padding: var(--section-pad) 32px; }
-  .section-inner { max-width: var(--content-width); margin: 0 auto; }
-  .section-wide { max-width: var(--wide-width); margin: 0 auto; }
-  .section-label { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-light); margin-bottom: 16px; }
-  .section-title { font-family: 'Newsreader', Georgia, serif; font-size: clamp(32px, 4.5vw, 48px); font-weight: 400; line-height: 1.15; letter-spacing: -0.025em; color: var(--black); }
-  .section-subtitle { font-size: 18px; color: var(--gray-mid); margin-top: 16px; line-height: 1.65; max-width: 600px; }
-
-  .about { background: var(--white); }
-  .about-content { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .about-text { font-size: 17px; color: var(--gray-dark); line-height: 1.75; }
-  .about-details { display: flex; flex-direction: column; gap: 28px; }
-  .detail-item .detail-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-light); margin-bottom: 6px; }
-  .detail-item .detail-value { font-size: 16px; color: var(--gray-dark); line-height: 1.5; }
-
-  .research { background: var(--gray-bg); }
-  .research-grid { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .research-card { background: var(--white); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
-  .research-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
-  .research-card .card-tag { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-  .research-card h3 { font-family: 'Newsreader', Georgia, serif; font-size: 24px; font-weight: 400; line-height: 1.35; letter-spacing: -0.015em; }
-  .research-card p { font-size: 15px; color: var(--gray-mid); line-height: 1.7; }
-  .research-card .card-expand { font-size: 13px; font-weight: 500; color: var(--accent); display: flex; align-items: center; gap: 4px; margin-top: auto; }
-  .research-card .card-expand svg { width: 14px; height: 14px; transition: transform 0.2s; }
-  .research-card:hover .card-expand svg { transform: translateX(3px); }
-
-  .modal-overlay { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 32px; }
-  .modal-overlay.active { display: flex; }
-  .modal-content { background: var(--white); border-radius: 20px; max-width: 680px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 48px; position: relative; animation: modalIn 0.3s ease; }
-  @keyframes modalIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-  .modal-close { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; border-radius: 50%; background: var(--gray-bg); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
-  .modal-close:hover { background: #e8e8ed; }
-  .modal-close svg { width: 18px; height: 18px; color: var(--gray-mid); }
-  .modal-tag { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
-  .modal-title { font-family: 'Newsreader', Georgia, serif; font-size: 28px; font-weight: 400; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 20px; }
-  .modal-body { font-size: 16px; color: var(--gray-dark); line-height: 1.75; margin-bottom: 28px; }
-  .modal-pub { border-top: 1px solid rgba(0,0,0,0.06); padding-top: 24px; }
-  .modal-pub-label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-light); margin-bottom: 12px; }
-  .modal-pub-item { margin-bottom: 16px; }
-  .modal-pub-item h4 { font-size: 15px; font-weight: 500; line-height: 1.45; }
-  .modal-pub-item .pub-meta { font-size: 13px; color: var(--gray-light); font-style: italic; margin-top: 4px; }
-  .modal-pub-item a { font-size: 13px; font-weight: 500; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; }
-  .modal-pub-item a:hover { opacity: 0.7; }
-
-  .presentations { background: var(--gray-bg); }
-  .pres-card { margin-top: 48px; background: var(--white); border-radius: 20px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-  .pres-info .pres-tag { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
-  .pres-info h3 { font-family: 'Newsreader', Georgia, serif; font-size: 24px; font-weight: 400; line-height: 1.35; letter-spacing: -0.015em; margin-bottom: 16px; }
-  .pres-info p { font-size: 15px; color: var(--gray-mid); line-height: 1.7; margin-bottom: 20px; }
-  .pres-info .pres-meta { font-size: 14px; color: var(--gray-light); }
-  .pres-preview { background: #1a2744; border-radius: 12px; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
-  .pres-preview-badge { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); border-radius: 6px; padding: 4px 10px; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
-  .pres-preview-inner { text-align: center; color: white; padding: 24px; }
-  .pres-preview-inner h4 { font-family: 'DM Sans', sans-serif; font-size: clamp(14px, 2vw, 20px); font-weight: 600; line-height: 1.3; margin-bottom: 12px; }
-  .pres-preview-inner p { font-size: 11px; color: rgba(255,255,255,0.6); line-height: 1.5; }
-  .pres-actions { margin-top: 20px; display: flex; gap: 12px; }
-
-  .teaching { background: var(--white); }
-  .teaching-specialty { font-size: 15px; color: var(--gray-mid); margin-top: 12px; letter-spacing: 0.01em; }
-  .teaching-grid { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .teaching-card { background: var(--gray-bg); border-radius: 20px; padding: 36px; }
-  .teaching-card .card-role { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
-  .teaching-card h3 { font-size: 19px; font-weight: 500; line-height: 1.4; margin-bottom: 12px; }
-  .teaching-card p { font-size: 15px; color: var(--gray-mid); line-height: 1.65; }
-
-  .awards { background: var(--white); }
-  .awards-list { margin-top: 48px; display: flex; flex-direction: column; }
-  .award-item { padding: 24px 0; border-bottom: 1px solid rgba(0,0,0,0.06); display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: start; }
-  .award-item:first-child { border-top: 1px solid rgba(0,0,0,0.06); }
-  .award-year { font-size: 13px; font-weight: 600; color: var(--gray-light); letter-spacing: 0.02em; padding-top: 2px; }
-  .award-info h4 { font-size: 17px; font-weight: 500; line-height: 1.45; }
-  .award-info p { font-size: 14px; color: var(--gray-light); margin-top: 4px; }
-
-  .cv-section { background: var(--black); color: var(--white); text-align: center; }
-  .cv-section .section-label { color: rgba(255,255,255,0.4); }
-  .cv-section .section-title { color: var(--white); }
-  .cv-section .section-subtitle { color: rgba(255,255,255,0.55); margin: 16px auto 0; }
-  .cv-section .btn-primary { margin-top: 36px; background: var(--white); color: var(--black); }
-  .cv-section .btn-primary:hover { background: #f0f0f0; }
-
-  .contact { background: var(--white); text-align: center; }
-  .contact-links { margin-top: 40px; display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
-  .contact-link { text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: transform 0.2s; }
-  .contact-link:hover { transform: translateY(-3px); }
-  .contact-link .icon-circle { width: 56px; height: 56px; border-radius: 50%; background: var(--gray-bg); display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
-  .contact-link:hover .icon-circle { background: #e8e8ed; }
-  .contact-link .icon-circle svg { width: 22px; height: 22px; color: var(--black); }
-  .contact-link .link-label { font-size: 13px; font-weight: 500; color: var(--gray-mid); }
-
-  footer { text-align: center; padding: 40px 32px; font-size: 13px; color: var(--gray-light); border-top: 1px solid rgba(0,0,0,0.06); }
-
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes scrollDot { 0%, 100% { opacity: 0; transform: translateX(-50%) translateY(0); } 40% { opacity: 1; } 80% { opacity: 0; transform: translateX(-50%) translateY(14px); } }
-  .reveal { opacity: 1; transform: none; }
-  .reveal.animated { opacity: 0; transform: translateY(32px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-  .reveal.animated.visible { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
-  noscript ~ * .reveal, .no-js .reveal { opacity: 1; transform: none; }
-
-  @media (max-width: 768px) {
-    nav .nav-links { display: none; }
-    .hamburger { display: block; }
-    nav.open .nav-links { display: flex; flex-direction: column; position: fixed; inset: 0; background: var(--white); align-items: center; justify-content: center; gap: 36px; z-index: 150; }
-    nav.open .nav-links a { font-size: 20px; }
-    nav.open .hamburger span:nth-child(1) { top: 9px; transform: rotate(45deg); }
-    nav.open .hamburger span:nth-child(2) { opacity: 0; }
-    nav.open .hamburger span:nth-child(3) { top: 9px; transform: rotate(-45deg); }
-    .about-content { grid-template-columns: 1fr; gap: 36px; }
-    .research-grid { grid-template-columns: 1fr; }
-    .teaching-grid { grid-template-columns: 1fr; }
-    .pres-card { grid-template-columns: 1fr; }
-    .award-item { grid-template-columns: 1fr; gap: 4px; }
-  }
-
-  .grad-strip {
-    padding: 0 32px 0; background: var(--white);
-    display: flex; justify-content: center; gap: 20px;
-    max-width: var(--wide-width); margin: 0 auto;
-    padding-top: 20px;
-  }
-  .grad-strip img {
-    width: 100%; max-width: 380px; height: 480px; object-fit: cover;
-    border-radius: 16px;
-  }
-  @media (max-width: 768px) {
-    .grad-strip { flex-direction: column; align-items: center; }
-    .grad-strip img { max-width: 100%; height: 360px; }
-  }
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bo Pang is a Postdoctoral Research Associate in Landscape Architecture at UIUC. Her research connects climate adaptation, land use planning, wetland ecosystems, and human health.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Bo Pang | Landscape, Climate & Human Health">
+  <meta property="og:description" content="Connecting environmental evidence with landscape design and land use decisions that support climate adaptation and human health.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/chicago-fieldwork.webp">
+  <title>Bo Pang | Landscape, Climate & Human Health</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --ink:#1d1d1f; --body:#424245; --muted:#626269; --line:#dedee3;
+      --soft:#f5f5f7; --white:#fff; --accent:#0068ce; --accent-dark:#0054aa;
+      --blue-soft:#edf4fb; --wide:1120px; --section:clamp(70px,8vw,112px);
+    }
+    html { scroll-behavior:smooth; scroll-padding-top:88px; -webkit-font-smoothing:antialiased; }
+    body { margin:0; font:17px/1.7 'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; color:var(--ink); background:var(--white); }
+    body:has(dialog[open]) { overflow:hidden; }
+    h1,h2,h3,h4,p,figure { margin:0; }
+    a { color:var(--accent); text-underline-offset:4px; }
+    button { font:inherit; }
+    img { max-width:100%; display:block; }
+    a,button { -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+    ::selection { background:#d9eaff; color:var(--ink); }
+    .wrap { max-width:var(--wide); margin:auto; }
+    section { padding:var(--section) 32px; }
+    .eyebrow { display:block; color:var(--muted); font-size:12px; line-height:1.5; font-weight:600; letter-spacing:.11em; text-transform:uppercase; margin-bottom:18px; }
+    .section-title { font-family:'Newsreader',Georgia,serif; font-size:clamp(34px,4.3vw,50px); line-height:1.12; font-weight:400; letter-spacing:-.025em; max-width:780px; }
+    .intro { color:var(--muted); max-width:700px; margin-top:20px; font-size:18px; }
+    .text-link { font-size:14px; font-weight:600; text-decoration:none; border-bottom:1px solid #b7d1eb; padding-bottom:3px; }
+    .text-link:hover { border-color:var(--accent); }
+    .actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 24px; min-height:46px; border-radius:100px; text-decoration:none; font-size:14px; font-weight:600; border:1px solid transparent; transition:background .2s,border-color .2s; }
+    .btn-primary { background:var(--accent); color:white; }
+    .btn-primary:hover { background:var(--accent-dark); }
+    .btn-secondary { border-color:#9fc2e5; color:var(--accent); background:transparent; }
+    .btn-secondary:hover { background:#e3effb; border-color:var(--accent); }
+    .skip-link { position:fixed; top:-100px; left:20px; z-index:1000; padding:10px 20px; color:white; background:var(--ink); }
+    .skip-link:focus { top:12px; }
+    .site-nav { position:fixed; inset:0 0 auto; z-index:100; background:rgba(255,255,255,.94); border-bottom:1px solid #ededf0; backdrop-filter:blur(18px); }
+    .nav-inner { max-width:1184px; margin:auto; padding:16px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .nav-name { font-size:19px; font-weight:600; letter-spacing:-.03em; text-decoration:none; color:var(--ink); white-space:nowrap; }
+    .nav-links { display:flex; list-style:none; align-items:center; gap:25px; padding:0; margin:0; }
+    .nav-links a { font-size:12px; color:var(--muted); font-weight:500; text-decoration:none; }
+    .nav-links a:hover { color:var(--accent); }
+    .nav-links .nav-cv { color:var(--accent); }
+    .menu-toggle { display:none; border:0; background:var(--soft); color:var(--ink); border-radius:8px; padding:8px 12px; font-size:14px; cursor:pointer; }
+    .hero { padding-top:148px; padding-bottom:78px; }
+    .hero-grid { display:grid; grid-template-columns:1.12fr .88fr; gap:70px; align-items:center; }
+    .hero .eyebrow { color:var(--accent); max-width:440px; }
+    .hero h1 { font-family:'Newsreader',Georgia,serif; font-size:clamp(66px,8.5vw,112px); line-height:1; letter-spacing:-.055em; font-weight:400; margin:22px 0 28px; }
+    .hero-heading { font-family:'Newsreader',Georgia,serif; font-size:clamp(30px,3.2vw,41px); line-height:1.18; font-weight:400; letter-spacing:-.025em; max-width:480px; }
+    .hero-copy { color:var(--muted); margin-top:22px; max-width:500px; font-size:18px; }
+    .hero .actions { margin-top:32px; }
+    .hero-photo img { width:100%; height:530px; object-fit:cover; object-position:50% 50%; border-radius:18px; }
+    figcaption { font-size:12px; color:var(--muted); line-height:1.55; margin-top:12px; }
+    .hero-photo figcaption { display:flex; justify-content:space-between; gap:14px; }
+    .research-line { max-width:var(--wide); margin:0 auto; padding:23px 0; display:flex; flex-wrap:wrap; gap:10px 38px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--muted); font-size:13px; }
+    .research-line span { display:inline-flex; align-items:center; gap:10px; }
+    .research-line span::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+    .line-wrap { padding:0 32px; }
+    .about-grid { margin-top:40px; display:grid; grid-template-columns:1.18fr .82fr; gap:80px; }
+    .prose { color:var(--body); }
+    .prose p + p { margin-top:20px; }
+    .profile-details { margin:0; display:grid; gap:23px; align-content:start; }
+    .profile-details dt { color:var(--muted); font-size:11px; line-height:1.4; font-weight:600; letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px; }
+    .profile-details dd { margin:0; color:var(--body); font-size:14px; line-height:1.65; }
+    .degree { display:block; margin-bottom:8px; }
+    .graduation { margin-top:48px; display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .graduation img { width:100%; height:310px; object-fit:cover; border-radius:14px; }
+    .graduation .advisor { object-position:50% 0%; }
+    .graduation .ceremony { object-position:50% 49%; }
+    .health { background:var(--blue-soft); }
+    .health .eyebrow { color:var(--accent); }
+    .health-layout { display:grid; grid-template-columns:1.05fr .95fr; gap:64px; margin-top:38px; align-items:start; }
+    .health .prose { font-size:16px; }
+    .role-list { padding:0; margin:28px 0 0; list-style:none; border-top:1px solid #c8d8e8; }
+    .role-list li { border-bottom:1px solid #c8d8e8; padding:15px 0; display:grid; grid-template-columns:142px 1fr; gap:14px; font-size:13px; color:var(--body); }
+    .role-list strong { color:var(--ink); font-weight:600; }
+    .field-gallery { display:grid; gap:23px; }
+    .field-gallery img { border-radius:14px; width:100%; height:260px; object-fit:cover; }
+    .field-gallery .materials { height:200px; object-position:50% 68%; }
+    .ongoing { border-top:1px solid #c8d8e8; margin-top:45px; padding-top:28px; display:grid; grid-template-columns:210px 1fr; gap:36px; }
+    .ongoing .eyebrow { margin:2px 0 0; }
+    .ongoing h3 { font-size:18px; line-height:1.45; font-weight:500; margin-bottom:10px; }
+    .ongoing p { font-size:15px; color:var(--body); max-width:760px; }
+    .research { background:var(--soft); }
+    .research-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:42px; }
+    .research-card { background:white; border-radius:18px; padding:32px; display:flex; flex-direction:column; align-items:flex-start; }
+    .tag { font-size:11px; color:var(--accent); font-weight:600; letter-spacing:.07em; text-transform:uppercase; line-height:1.5; }
+    .research-card h3 { font-family:'Newsreader',Georgia,serif; font-size:28px; font-weight:400; line-height:1.2; letter-spacing:-.015em; margin:18px 0 15px; }
+    .research-card p { color:var(--muted); font-size:15px; margin-bottom:23px; }
+    .card-button { border:0; padding:0 0 3px; background:transparent; color:var(--accent); font-weight:600; font-size:13px; cursor:pointer; margin-top:auto; border-bottom:1px solid #c2d9f0; }
+    .card-button:hover { border-color:var(--accent); }
+    .section-head { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; }
+    .filters { display:flex; gap:7px; margin-top:34px; flex-wrap:wrap; }
+    .filter { border:1px solid var(--line); background:white; color:var(--muted); font-size:13px; padding:7px 18px; border-radius:100px; cursor:pointer; }
+    .filter[aria-pressed="true"] { color:white; background:var(--ink); border-color:var(--ink); }
+    .pub-status { color:var(--muted); font-size:12px; margin:14px 0 3px; }
+    .publication { display:grid; grid-template-columns:78px 1fr; gap:22px; padding:29px 0; border-bottom:1px solid var(--line); }
+    .publication[hidden] { display:none; }
+    .pub-year { font-size:13px; color:var(--muted); padding-top:3px; }
+    .publication h3 { font-size:18px; font-weight:500; line-height:1.55; max-width:900px; }
+    .publication .pub-meta { color:var(--muted); font-size:13px; margin-top:8px; }
+    .pub-links { display:flex; align-items:center; gap:22px; margin-top:13px; flex-wrap:wrap; }
+    .pub-links a { font-size:13px; font-weight:600; text-decoration:none; }
+    .pub-links a:hover { text-decoration:underline; }
+    .new-paper { display:inline-block; color:var(--accent); font-size:10px; letter-spacing:.07em; font-weight:600; text-transform:uppercase; margin-top:5px; }
+    .teaching { background:var(--soft); }
+    .teaching-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:38px; }
+    .teaching-item { border-top:1px solid #d8d8df; padding-top:24px; }
+    .teaching-item h3 { font-size:23px; font-family:'Newsreader',Georgia,serif; line-height:1.25; font-weight:400; margin:13px 0; }
+    .teaching-item p { font-size:15px; color:var(--body); }
+    .teaching-item .role { margin-top:16px; font-size:12px; color:var(--muted); }
+    .presentations-list { margin-top:40px; display:grid; gap:25px; }
+    .presentation { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:40px; padding:32px; border:1px solid var(--line); border-radius:18px; }
+    .presentation h3 { font-family:'Newsreader',Georgia,serif; font-size:28px; line-height:1.2; font-weight:400; margin:14px 0; letter-spacing:-.015em; }
+    .presentation p { font-size:15px; color:var(--muted); margin-bottom:17px; }
+    .presentation .pres-meta { font-size:12px; margin-bottom:19px; }
+    .presentation .slide-preview { border:1px solid #e2e5e8; border-radius:9px; overflow:hidden; display:block; }
+    .presentation img { width:100%; height:auto; }
+    .recognition { padding-top:0; }
+    .recognition .section-title { font-size:34px; }
+    .awards-list { margin-top:30px; border-top:1px solid var(--line); }
+    .award { display:grid; grid-template-columns:78px 1fr; gap:22px; padding:20px 0; border-bottom:1px solid var(--line); }
+    .award .year { color:var(--muted); font-size:13px; }
+    .award h3 { font-size:16px; font-weight:500; }
+    .award p { font-size:13px; color:var(--muted); margin-top:4px; }
+    .cv-section { background:var(--ink); color:white; padding-top:65px; padding-bottom:65px; }
+    .cv-inner { display:flex; justify-content:space-between; align-items:center; gap:36px; }
+    .cv-section .eyebrow { color:#bdc1c6; }
+    .cv-section h2 { font-size:36px; }
+    .cv-section p { color:#c2c3c9; margin-top:15px; font-size:15px; }
+    .cv-section .btn { background:white; color:var(--ink); flex-shrink:0; }
+    .cv-section .btn:hover { background:#e9eef5; }
+    .contact { text-align:center; }
+    .contact .section-title { margin:auto; }
+    .contact .intro { margin:18px auto 0; }
+    .contact-links { margin-top:32px; display:flex; justify-content:center; align-items:center; gap:32px; flex-wrap:wrap; }
+    .contact-links a { font-size:15px; text-decoration:none; }
+    .contact-links a:hover { text-decoration:underline; }
+    .contact .affiliation { font-size:13px; color:var(--muted); margin-top:32px; }
+    footer { padding:27px 32px; border-top:1px solid var(--line); }
+    footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--muted); }
+    dialog { border:0; padding:44px; max-width:690px; width:calc(100% - 40px); max-height:85vh; border-radius:18px; color:var(--ink); box-shadow:0 25px 90px #0003; }
+    dialog::backdrop { background:rgba(16,23,35,.55); backdrop-filter:blur(3px); }
+    dialog .tag { padding-right:26px; }
+    dialog h2 { font-family:'Newsreader',Georgia,serif; font-size:32px; line-height:1.2; font-weight:400; letter-spacing:-.02em; margin:18px 0 23px; }
+    dialog p { font-size:15px; color:var(--body); margin-bottom:17px; }
+    .dialog-close { position:absolute; top:13px; right:13px; width:36px; height:36px; border:0; border-radius:50%; background:var(--soft); color:var(--ink); font-size:24px; line-height:1; cursor:pointer; }
+    .dialog-links { border-top:1px solid var(--line); margin-top:25px; padding-top:22px; display:flex; flex-wrap:wrap; gap:16px 24px; }
+    .dialog-links a { font-size:13px; font-weight:600; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    @media (min-width:1600px) { .hero { padding-top:180px; padding-bottom:95px; } }
+    @media (max-width:1000px) {
+      .nav-links { gap:17px; }
+      .hero-grid { gap:40px; }
+      .hero-photo img { height:500px; }
+      .about-grid { gap:45px; }
+      .health-layout { gap:38px; }
+      .role-list li { grid-template-columns:1fr; gap:3px; }
+      .presentation { gap:25px; }
+    }
+    @media (max-width:800px) {
+      html { scroll-padding-top:78px; }
+      section { padding-left:24px; padding-right:24px; }
+      .nav-inner { padding:14px 24px; }
+      .menu-toggle { display:block; }
+      .nav-links { display:none; position:absolute; top:100%; left:0; right:0; background:white; border-bottom:1px solid var(--line); padding:15px 24px 24px; flex-direction:column; align-items:stretch; gap:0; box-shadow:0 14px 22px #00000008; max-height:calc(100dvh - 64px); overflow-y:auto; }
+      .nav-links a { display:block; padding:11px 0; font-size:15px; }
+      .site-nav.open .nav-links { display:flex; }
+      .hero { padding-top:114px; padding-bottom:48px; }
+      .hero-grid { grid-template-columns:1fr; gap:36px; }
+      .hero h1 { margin:18px 0 20px; }
+      .hero-copy { max-width:610px; }
+      .hero-photo img { height:420px; object-position:50% 53%; }
+      .line-wrap { padding:0 24px; }
+      .research-line { gap:10px 22px; font-size:12px; }
+      .about-grid,.health-layout { grid-template-columns:1fr; gap:34px; }
+      .profile-details { grid-template-columns:1fr 1fr; gap:24px; }
+      .graduation img { height:265px; }
+      .field-gallery { grid-template-columns:1.2fr .8fr; gap:18px; }
+      .field-gallery img,.field-gallery .materials { height:250px; }
+      .role-list li { grid-template-columns:150px 1fr; gap:16px; }
+      .ongoing { grid-template-columns:1fr; gap:13px; }
+      .research-card { padding:27px; }
+      .research-card h3 { font-size:25px; }
+      .section-head { align-items:flex-start; flex-direction:column; gap:20px; }
+      .teaching-grid { gap:30px; }
+      .presentation { grid-template-columns:1fr; gap:26px; padding:28px; }
+      .presentation .slide-preview { max-width:540px; }
+      .cv-inner { align-items:flex-start; flex-direction:column; gap:27px; }
+    }
+    @media (max-width:520px) {
+      body { font-size:16px; }
+      .hero h1 { font-size:72px; }
+      .hero-heading { font-size:34px; }
+      .hero-copy { font-size:16px; }
+      .hero-photo img { height:390px; }
+      .hero-photo figcaption { display:block; }
+      .hero-photo figcaption span { display:block; }
+      .profile-details,.research-grid,.teaching-grid { grid-template-columns:1fr; }
+      .graduation { gap:14px; }
+      .graduation img { height:200px; }
+      .graduation figcaption { font-size:11px; }
+      .field-gallery { grid-template-columns:1fr; }
+      .field-gallery img { height:auto; }
+      .field-gallery .materials { height:235px; }
+      .role-list li { grid-template-columns:1fr; gap:3px; }
+      .publication { grid-template-columns:1fr; gap:8px; padding:25px 0; }
+      .pub-year { display:flex; gap:12px; align-items:center; }
+      .new-paper { margin-top:0; }
+      .publication h3 { font-size:17px; }
+      .publication .pub-meta { font-size:12px; }
+      .award { grid-template-columns:50px 1fr; gap:16px; }
+      .contact-links { gap:20px; }
+      dialog { padding:35px 25px; }
+      dialog h2 { font-size:28px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; animation:none !important; } }
+    @media print {
+      .site-nav,.filters,.hero .actions,.cv-section,.card-button,dialog { display:none; }
+      section { padding:25px 0; }
+      .hero { padding-top:0; }
+      .hero-photo img { height:300px; }
+      .research-card,.publication,.teaching-item,.presentation { break-inside:avoid; }
+      .publication[hidden] { display:grid; }
+      a { color:inherit; }
+    }
+  </style>
 </head>
 <body>
-
-<nav id="nav">
-  <div class="nav-inner">
-    <a href="#" class="nav-name">Bo Pang</a>
-    <button class="hamburger" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
-    <ul class="nav-links" onclick="document.getElementById('nav').classList.remove('open')">
-      <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#presentations">Presentations</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="hero-overline">Landscape Architecture · Environmental Science · Geospatial Design</div>
-  <h1>Bo Pang</h1>
-  <p>Translating environmental science into actionable design strategies for climate adaptation and mitigation in water-centric landscapes.</p>
-  <div class="hero-cta">
-    <a href="#research" class="btn btn-primary">View Research <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></a>
-    <a href="#cv" class="btn btn-secondary">Download CV</a>
-  </div>
-  <div class="scroll-hint"><span></span></div>
-</section>
-
-<div class="grad-strip reveal">
-  <img src="hooding_hug.jpg" alt="Doctoral hooding ceremony, May 2026">
-  <img src="hooding_advisor.jpg" alt="Bo Pang with Professor Brian Deal">
-</div>
-<p style="text-align: center; font-size: 13px; color: var(--gray-light); margin-top: 12px; padding: 0 32px;">Doctoral hooding ceremony with advisor Professor Brian Deal · UIUC, May 2026</p>
-
-<section class="about" id="about">
-  <div class="section-inner reveal">
-    <div class="section-label">About</div>
-    <div class="section-title">Bridging climate science<br>and design practice.</div>
-    <div class="about-content">
-      <div class="about-text">Bo Pang is a landscape designer, researcher, and educator whose work connects environmental science, spatial modeling, and design practice. Her research focuses on translating climate projections, hydrologic analysis, and ecological evidence into actionable landscape strategies for coastal adaptation, flood resilience, and water-centric landscapes. She received her Ph.D. in Landscape Architecture from the University of Illinois Urbana–Champaign in 2026.</div>
-      <div class="about-details">
-        <div class="detail-item"><div class="detail-label">Education</div><div class="detail-value">Ph.D., Landscape Architecture, University of Illinois Urbana–Champaign, 2026<br>M.L.A., University of Illinois Urbana–Champaign, 2020<br>B.A., Film & Television Production, Communication University of China, 2017</div></div>
-        <div class="detail-item"><div class="detail-label">Affiliations</div><div class="detail-value">LEAM Lab, Associate Director<br>ASLA · IGC · Sigma Lambda Alpha</div></div>
-        <div class="detail-item"><div class="detail-label">Specialization</div><div class="detail-value">Geospatial Analysis · Geodesign · Coastal Resilience · Wetland Carbon Dynamics · Climate Adaptation</div></div>
-      </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" id="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#main" class="nav-name">Bo Pang</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#human-health">Human Health</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="documents/Bo_Pang_CV.pdf" class="nav-cv" target="_blank" rel="noopener noreferrer">CV ↗</a></li>
+      </ul>
     </div>
-  </div>
-</section>
+  </nav>
 
-<section class="research" id="research">
-  <div class="section-wide reveal">
-    <div class="section-label">Research</div>
-    <div class="section-title">From evidence to implementation.</div>
-    <div class="section-subtitle">Four interconnected studies translating environmental science into landscape design guidance.</div>
-    <div class="research-grid">
-      <div class="research-card" onclick="openModal('dalian')">
-        <div class="card-tag">Coastal Adaptation · Dalian, China</div>
-        <h3>Land-Use Modeling for Coastal Climate Adaptation</h3>
-        <p>Coupled LEAM land-use simulation with sea level rise and flood vulnerability modeling to evaluate coastal landscape interventions.</p>
-        <div class="card-expand">View details & publication <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></div>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Postdoctoral Research Associate<br>University of Illinois Urbana-Champaign</span>
+          <h1 id="name">Bo Pang</h1>
+          <h2 class="hero-heading">Landscape, climate<br>&amp; human health.</h2>
+          <p class="hero-copy">I study how environmental evidence can guide land use and landscape design to reduce climate risks and support human health.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#human-health">Explore my work <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondary" href="documents/Bo_Pang_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/chicago-fieldwork.webp" width="1200" height="1600" alt="Bo Pang reviewing survey materials with a resident during Chicago fieldwork." fetchpriority="high">
+          <figcaption><span>Neighborhood environments &amp; heat experiences</span><span>Chicago · 2026</span></figcaption>
+        </figure>
       </div>
-      <div class="research-card" onclick="openModal('meta')">
-        <div class="card-tag">Meta-Synthesis · Global</div>
-        <h3>Coastal Landscape Interventions & Climate Integration</h3>
-        <p>Synthesized 123 coastal design projects worldwide to identify how climate science translates into landscape practice.</p>
-        <div class="card-expand">View details & publication <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></div>
-      </div>
-      <div class="research-card" onclick="openModal('wetland')">
-        <div class="card-tag">Carbon Dynamics · Illinois</div>
-        <h3>Wetland Carbon Dynamics & Net Zero Design</h3>
-        <p>Analyzed carbon flux rates across 13 wetland types statewide using National Wetlands Inventory data.</p>
-        <div class="card-expand">View details & publication <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></div>
-      </div>
-      <div class="research-card" onclick="openModal('geodesign')">
-        <div class="card-tag">Methodology · Geodesign</div>
-        <h3>Geodesign Processes for Flood Management</h3>
-        <p>Evaluated geodesign methodologies for developing accessible flood vulnerability indices for planning practitioners.</p>
-        <div class="card-expand">View details & publication <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
+    <div class="line-wrap"><div class="research-line" aria-label="Research areas"><span>Climate adaptation &amp; land use</span><span>Wetlands &amp; ecosystem services</span><span>Landscape &amp; human health</span></div></div>
 
-<!-- MODALS -->
-<div class="modal-overlay" id="modal-dalian" onclick="if(event.target===this)closeModal()">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeModal()"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
-    <div class="modal-tag">Coastal Adaptation · Dalian, China</div>
-    <h2 class="modal-title">Land-Use Modeling for Coastal Climate Adaptation</h2>
-    <div class="modal-body">Coupled LEAM land-use simulation with sea level rise and flood vulnerability modeling to evaluate coastal landscape intervention typologies. Re-simulated scenarios to assess flood reduction outcomes and urban development redistribution from protected sites. Conducted stakeholder interviews with municipal planners and landscape architects in Dalian to assess implementation barriers, regulatory contexts, and local design practices for coastal resilience.</div>
-    <div class="modal-pub">
-      <div class="modal-pub-label">Publication</div>
-      <div class="modal-pub-item">
-        <h4>Integrating Land-Use Modeling with Coastal Landscape Interventions: A Framework for Climate Adaptation Planning in Dalian, China</h4>
-        <div class="pub-meta">Sustainability, 18(1), 370 · Pang, B. & Deal, B. (2025)</div>
-        <a href="https://www.mdpi.com/2071-1050/18/1/370" target="_blank">View publication →</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="modal-meta" onclick="if(event.target===this)closeModal()">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeModal()"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
-    <div class="modal-tag">Meta-Synthesis · Global</div>
-    <h2 class="modal-title">Coastal Landscape Interventions & Climate Integration</h2>
-    <div class="modal-body">Synthesized 123 coastal design projects worldwide to identify how climate science translates into landscape practice. Found that 95.9% of projects acknowledge sea level rise, but only 4.1% translate it into actionable design parameters — revealing a critical translation gap between climate science and design practice. This work informs the dissertation's modeling-to-design framework.</div>
-    <div class="modal-pub">
-      <div class="modal-pub-label">Publication</div>
-      <div class="modal-pub-item">
-        <h4>Bridging Design and Climate Realities: A Meta-Synthesis of Coastal Landscape Interventions and Climate Integration</h4>
-        <div class="pub-meta">Land, 14(9), 1709 · Pang, B. & Deal, B. (2025)</div>
-        <a href="https://www.mdpi.com/2073-445X/14/9/1709" target="_blank">View publication →</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="modal-wetland" onclick="if(event.target===this)closeModal()">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeModal()"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
-    <div class="modal-tag">Carbon Dynamics · Illinois</div>
-    <h2 class="modal-title">Wetland Carbon Dynamics & Net Zero Design</h2>
-    <div class="modal-body">Analyzed carbon flux rates across 13 wetland types statewide using National Wetlands Inventory data. Translated findings into design guidance for Net Zero landscape goals, revealing that open water systems are net carbon emitters when accounting for both sequestration and atmospheric emissions.</div>
-    <div class="modal-pub">
-      <div class="modal-pub-label">Publication</div>
-      <div class="modal-pub-item">
-        <h4>Wetland Carbon Dynamics in Illinois: Implications for Landscape Architectural Practice</h4>
-        <div class="pub-meta">Sustainability, 16(24), 11184 · Pang, B. & Deal, B. (2024)</div>
-        <a href="https://www.mdpi.com/2071-1050/16/24/11184" target="_blank">View publication →</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="modal-geodesign" onclick="if(event.target===this)closeModal()">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeModal()"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
-    <div class="modal-tag">Methodology · Geodesign</div>
-    <h2 class="modal-title">Geodesign Processes for Flood Management</h2>
-    <div class="modal-body">Evaluated geodesign methodologies for developing accessible flood vulnerability indices for landscape and environmental planning practitioners. This review synthesizes existing approaches and identifies opportunities for improving how spatial decision-support tools serve design professionals working on flood-prone landscapes.</div>
-    <div class="modal-pub">
-      <div class="modal-pub-label">Publication</div>
-      <div class="modal-pub-item">
-        <h4>A Review on the Use of Geodesign Processes in Managing Flood Vulnerability</h4>
-        <div class="pub-meta">Land, 13(6), 723 · Pang, B. & Deal, B. (2024)</div>
-        <a href="https://www.mdpi.com/2073-445X/13/6/723" target="_blank">View publication →</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section class="teaching" id="teaching">
-  <div class="section-wide reveal">
-    <div class="section-label">Teaching</div>
-    <div class="section-title">Design education grounded in evidence.</div>
-    <div class="teaching-specialty">Geodesign Frameworks · Spatial Analysis · Urban Resilience · Landscape Interventions</div>
-    <div class="teaching-grid">
-      <div class="teaching-card">
-        <div class="card-role">Lead Instructor & TA · 2023–2024</div>
-        <h3>LA 437: Regional Design Studio</h3>
-        <p>Led and assisted a 5-credit senior studio of 17–18 students. Implemented the International Geodesign Collaboration framework, guiding students through iterative cycles of regional analysis, scenario evaluation, and site-specific resilience design for underserved Chicago neighborhoods. Supported evidence-based design connecting climate vulnerability assessments and stormwater modeling to environmental justice priorities.</p>
-      </div>
-      <div class="teaching-card">
-        <div class="card-role">Lab Instructor · 2023–2024</div>
-        <h3>ArcGIS Pro Lab Modules</h3>
-        <p>Developed and delivered GIS lab modules teaching spatial analysis techniques for regional-scale environmental assessment, including stormwater flow modeling, heat vulnerability mapping, and canopy coverage analysis. Equipped students with technical skills to support evidence-based decision-making in landscape planning.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="presentations" id="presentations">
-  <div class="section-wide reveal">
-    <div class="section-label">Presentations</div>
-    <div class="section-title">Conference work.</div>
-    <div class="pres-card">
-      <div class="pres-info">
-        <div class="pres-tag">Oral Presentation · CELA 2026</div>
-        <h3>From Scenarios to Sections: A Parameter Framework for Sea Level Rise–Responsive Design</h3>
-        <p>Introduced a transferable framework (SLR→DPF) that translates continuous sea level rise projections into discrete, actionable design parameters across four dimensions: vertical, horizontal, temporal, and ecological.</p>
-        <div class="pres-meta">CELA 2026 Annual Conference · Cincinnati, OH · March 2026</div>
-        <div class="pres-actions">
-          <a href="CELA_Pang_2026.pdf" target="_blank" class="btn btn-primary" style="padding: 10px 22px; font-size: 14px;">View Slides <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg></a>
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <span class="eyebrow">About</span>
+        <h2 class="section-title" id="about-title">Connecting environmental evidence<br>with decisions about place.</h2>
+        <div class="about-grid">
+          <div class="prose">
+            <p>I am a landscape architecture researcher, designer, and educator at the University of Illinois Urbana-Champaign. My work asks how environmental knowledge can inform decisions about where development occurs, which landscapes we protect, and how everyday environments support human health.</p>
+            <p>I combine spatial modeling, ecosystem accounting, and field research across coastal regions, wetlands, and urban neighborhoods. My current work includes a study of green infrastructure and heat related health risks among older adults, alongside research for the Illinois Natural and Working Lands initiative.</p>
+            <p>I received my Ph.D. in Landscape Architecture from UIUC in May 2026, with a minor in Urban Planning. Working with Professor Brian Deal, my doctoral research examined how climate and ecological evidence can become usable guidance for landscape planning and design.</p>
+          </div>
+          <dl class="profile-details">
+            <div><dt>Current appointment</dt><dd>Postdoctoral Research Associate<br>Department of Landscape Architecture, UIUC<br>Supervisor · Professor William C. Sullivan</dd></div>
+            <div><dt>Research affiliation</dt><dd>Land Use Evolution and Impact Assessment Lab<br>Illinois Natural and Working Lands initiative<br>Research with Professor Brian Deal</dd></div>
+            <div><dt>Education</dt><dd><span class="degree">Ph.D., Landscape Architecture · UIUC, 2026<br>Minor in Urban Planning</span><span class="degree">Master of Landscape Architecture · UIUC, 2020</span><span>B.A., Film &amp; Television Photography/Production<br>Communication University of China, 2017</span></dd></div>
+          </dl>
+        </div>
+        <div class="graduation">
+          <figure><img class="advisor" src="assets/hooding-advisor.webp" width="800" height="794" alt="Bo Pang with doctoral advisor Professor Brian Deal in academic regalia." loading="lazy"><figcaption>With my doctoral advisor, Professor Brian Deal · UIUC, May 2026</figcaption></figure>
+          <figure><img class="ceremony" src="assets/hooding-ceremony.webp" width="1069" height="1600" alt="Bo Pang embracing Professor Brian Deal at the doctoral hooding ceremony." loading="lazy"><figcaption>A moment from the doctoral hooding ceremony · May 2026</figcaption></figure>
         </div>
       </div>
-      <div class="pres-preview">
-        <div class="pres-preview-badge">CELA 2026</div>
-        <div class="pres-preview-inner">
-          <h4>From Scenarios to Sections:<br>A Parameter Framework for Sea Level Rise–Responsive Design</h4>
-          <p style="margin-top: 16px;">Bo Pang · Ph.D.<br>LEAM Lab · University of Illinois Urbana-Champaign</p>
+    </section>
+
+    <section class="health" id="human-health" aria-labelledby="health-title">
+      <div class="wrap">
+        <span class="eyebrow">Current research · Landscape &amp; Human Health</span>
+        <h2 class="section-title" id="health-title">How can neighborhood landscapes support health during extreme heat?</h2>
+        <div class="health-layout">
+          <div>
+            <div class="prose">
+              <p>My postdoctoral work examines the relationships among neighborhood green infrastructure, heat exposure, and health among older adults. At UIUC, I work with Professor William C. Sullivan on an NIH funded multisite study addressing these questions.</p>
+              <p>As Chicago Site Coordinator and lead for Chicago field implementation, I work with residents of Chicago Housing Authority senior housing, community health workers, and student researchers to carry out surveys about neighborhood environments and heat experiences.</p>
+              <p>This work extends my research from regional climate adaptation to the everyday places people experience. It connects questions about vegetation and neighborhood design with residents’ experiences of heat, outdoor activity, and well-being.</p>
+            </div>
+            <ul class="role-list" aria-label="My role in the Chicago study">
+              <li><strong>Field implementation</strong><span>Coordinate survey activities and field logistics across Chicago study sites.</span></li>
+              <li><strong>Community collaboration</strong><span>Work with residents, community health workers, and student researchers.</span></li>
+              <li><strong>Data quality</strong><span>Oversee consistent survey coding and data cleaning across the team.</span></li>
+            </ul>
+          </div>
+          <div class="field-gallery">
+            <figure><img src="assets/community-team.webp" width="1600" height="1200" alt="Members of the Chicago field team reviewing survey materials together around a table." loading="lazy"><figcaption>Collaborative preparation for the Chicago study</figcaption></figure>
+            <figure><img class="materials" src="assets/survey-materials.webp" width="1200" height="1600" alt="Neighborhood Environment and Heat Experience Survey materials prepared for Chicago fieldwork." loading="lazy"><figcaption>Neighborhood Environment &amp; Heat Experience Survey</figcaption></figure>
+          </div>
+        </div>
+        <div class="ongoing">
+          <span class="eyebrow">Related work in progress</span>
+          <div><h3>Nature based solutions, climate, and mental health</h3><p>I am also developing a systematic review of landscape and spatial evidence on nature based solutions for climate related mental health and well-being. The review examines interventions, pathways, and measures of health in the context of heat, flooding, and coastal hazards.</p></div>
         </div>
       </div>
-    </div>
-    <div class="pres-card" style="margin-top: 24px;">
-      <div class="pres-info">
-        <div class="pres-tag">Paper Presentation · ACSP 2026</div>
-        <h3>Differentiating Coastal Growth Space Through Planning-Support Adaptation Zoning for Dalian, China</h3>
-        <p>Presents a planning-support framework for differentiating coastal growth space using adaptation zoning, integrating land-use modeling with climate vulnerability analysis in Dalian, China.</p>
-        <div class="pres-meta">ACSP 66th Annual Conference · Pittsburgh, PA · 2026</div>
-      </div>
-      <div class="pres-preview">
-        <div class="pres-preview-badge">ACSP 2026</div>
-        <div class="pres-preview-inner">
-          <h4>Differentiating Coastal Growth Space Through Planning-Support Adaptation Zoning</h4>
-          <p style="margin-top: 16px;">Bo Pang · Ph.D.<br>University of Illinois Urbana-Champaign</p>
+    </section>
+
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <span class="eyebrow">Research</span>
+        <h2 class="section-title" id="research-title">Making environmental evidence<br>usable in planning and design.</h2>
+        <p class="intro">My research develops spatial information and tests planning approaches that help connect climate and ecological knowledge with decisions on the ground.</p>
+        <div class="research-grid">
+          <article class="research-card">
+            <span class="tag">Coastal adaptation · Dalian, China</span>
+            <h3>From model outputs<br>to planning choices</h3>
+            <p>I translate land use model outputs into planning layers and test how different rules for residential and commercial growth change where future development is allocated.</p>
+            <button class="card-button" type="button" data-dialog="dalian" aria-haspopup="dialog">Explore the research <span aria-hidden="true">↗</span></button>
+          </article>
+          <article class="research-card">
+            <span class="tag">Wetland ecosystems · Illinois</span>
+            <h3>Wetland evidence for<br>conservation planning</h3>
+            <p>I bring wetland extent, condition, ecosystem services, and protection status into a consistent spatial framework for comparing conservation and restoration priorities.</p>
+            <button class="card-button" type="button" data-dialog="wetland" aria-haspopup="dialog">Explore the research <span aria-hidden="true">↗</span></button>
+          </article>
+          <article class="research-card">
+            <span class="tag">Climate evidence · Design practice</span>
+            <h3>How climate knowledge<br>becomes design guidance</h3>
+            <p>A synthesis of 123 coastal landscape projects examines how climate evidence enters design decisions. It informs my continuing work on translating scenarios into parameters and implementation guidance.</p>
+            <button class="card-button" type="button" data-dialog="translation" aria-haspopup="dialog">Explore the research <span aria-hidden="true">↗</span></button>
+          </article>
+          <article class="research-card">
+            <span class="tag">Geodesign · Flood vulnerability</span>
+            <h3>Spatial analysis for<br>collaborative decisions</h3>
+            <p>I examine how geodesign processes connect flood vulnerability analysis with the needs of planners, designers, and communities evaluating landscape change.</p>
+            <button class="card-button" type="button" data-dialog="geodesign" aria-haspopup="dialog">Explore the research <span aria-hidden="true">↗</span></button>
+          </article>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="awards" id="awards">
-  <div class="section-inner reveal">
-    <div class="section-label">Recognition</div>
-    <div class="section-title">Awards & Honors</div>
-    <div class="awards-list">
-      <div class="award-item">
-        <div class="award-year">2026</div>
-        <div class="award-info"><h4>Conference Travel Scholarship</h4><p>Landscape Architecture Executive Fund, UIUC</p></div>
+    <section id="publications" aria-labelledby="publications-title">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Publications</span><h2 class="section-title" id="publications-title">Peer reviewed research.</h2></div><a class="text-link" href="https://scholar.google.com/citations?hl=en&amp;user=FQl8Q5EAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a></div>
+        <div class="filters" role="group" aria-label="Filter publications by year">
+          <button type="button" class="filter" data-year="all" aria-pressed="true">All</button><button type="button" class="filter" data-year="2026" aria-pressed="false">2026</button><button type="button" class="filter" data-year="2025" aria-pressed="false">2025</button><button type="button" class="filter" data-year="2024" aria-pressed="false">2024</button>
+        </div>
+        <p class="pub-status" aria-live="polite">6 publications</p>
+        <div class="publication-list">
+          <article class="publication" data-year="2026">
+            <div class="pub-year">2026<br><span class="new-paper">Recent</span></div>
+            <div><h3>Translating Fragmented Wetland Evidence into Consistent Spatial Metrics for Planning: An Ecosystem Accounting Framework for Assessing Wetlands from a Multi-Scalar Perspective</h3><p class="pub-meta">Pang, B., &amp; Deal, B. · <em>Sustainability</em>, 18(15), 8013</p><div class="pub-links"><a href="documents/Pang_Deal_2026_Wetland_Ecosystem_Accounting.pdf" target="_blank" rel="noopener noreferrer">Read PDF ↗</a><a href="https://doi.org/10.3390/su18158013" target="_blank" rel="noopener noreferrer">Journal article ↗</a></div></div>
+          </article>
+          <article class="publication" data-year="2026">
+            <div class="pub-year">2026<br><span class="new-paper">Recent</span></div>
+            <div><h3>From Model Outputs to Planning Layers: A Planning Support Workflow for Differentiated Coastal Adaptation in Dalian, China</h3><p class="pub-meta">Pang, B., &amp; Deal, B. · <em>Land</em>, 15(7), 1218</p><div class="pub-links"><a href="documents/Pang_Deal_2026_Planning_Layers_Dalian.pdf" target="_blank" rel="noopener noreferrer">Read PDF ↗</a><a href="https://doi.org/10.3390/land15071218" target="_blank" rel="noopener noreferrer">Journal article ↗</a></div></div>
+          </article>
+          <article class="publication" data-year="2025">
+            <div class="pub-year">2025</div>
+            <div><h3>Integrating Land-Use Modeling with Coastal Landscape Interventions: A Framework for Climate Adaptation Planning in Dalian, China</h3><p class="pub-meta">Pang, B., &amp; Deal, B. · <em>Sustainability</em>, 18(1), 370</p><div class="pub-links"><a href="https://www.mdpi.com/2071-1050/18/1/370" target="_blank" rel="noopener noreferrer">Journal article ↗</a></div></div>
+          </article>
+          <article class="publication" data-year="2025">
+            <div class="pub-year">2025</div>
+            <div><h3>Bridging Design and Climate Realities: A Meta-Synthesis of Coastal Landscape Interventions and Climate Integration</h3><p class="pub-meta">Pang, B., &amp; Deal, B. · <em>Land</em>, 14(9), 1709</p><div class="pub-links"><a href="https://www.mdpi.com/2073-445X/14/9/1709" target="_blank" rel="noopener noreferrer">Journal article ↗</a></div></div>
+          </article>
+          <article class="publication" data-year="2024">
+            <div class="pub-year">2024</div>
+            <div><h3>Wetland Carbon Dynamics in Illinois: Implications for Landscape Architectural Practice</h3><p class="pub-meta">Pang, B., &amp; Deal, B. · <em>Sustainability</em>, 16(24), 11184</p><div class="pub-links"><a href="https://www.mdpi.com/2071-1050/16/24/11184" target="_blank" rel="noopener noreferrer">Journal article ↗</a></div></div>
+          </article>
+          <article class="publication" data-year="2024">
+            <div class="pub-year">2024</div>
+            <div><h3>A Review on the Use of Geodesign Processes in Managing Flood Vulnerability</h3><p class="pub-meta">Pang, B., &amp; Deal, B. · <em>Land</em>, 13(6), 723</p><div class="pub-links"><a href="https://www.mdpi.com/2073-445X/13/6/723" target="_blank" rel="noopener noreferrer">Journal article ↗</a></div></div>
+          </article>
+        </div>
       </div>
-      <div class="award-item">
-        <div class="award-year">2020</div>
-        <div class="award-info"><h4>Sigma Lambda Alpha Honor Society</h4><p>Psi Chapter</p></div>
+    </section>
+
+    <section class="teaching" id="teaching" aria-labelledby="teaching-title">
+      <div class="wrap">
+        <span class="eyebrow">Teaching</span><h2 class="section-title" id="teaching-title">Teaching evidence based design<br>through geodesign.</h2>
+        <p class="intro">I help students connect spatial analysis with the location, scale, and performance of their design proposals.</p>
+        <div class="teaching-grid">
+          <article class="teaching-item"><span class="tag">Regional design · Urban resilience</span><h3>LA 437 Regional Design Studio</h3><p>I organized the Fall 2024 studio around the International Geodesign Collaboration framework. Students moved from regional analysis and scenario evaluation to design proposals for underserved Chicago neighborhoods. Demonstrations, desk critiques, and design reviews helped them make the connection between environmental evidence and design decisions.</p><p class="role">Lead Instructor · Fall 2024, 18 students<br>Teaching Assistant · Fall 2023, 17 students</p></article>
+          <article class="teaching-item"><span class="tag">Geospatial methods · Applied analysis</span><h3>ArcGIS Pro labs</h3><p>I develop and teach labs in stormwater analysis, heat vulnerability mapping, and tree canopy assessment. The exercises ask students to interpret what a map means for planning and design, then use those findings to develop and assess their proposals.</p><p class="role">Studio lab instruction · 2023–2024<br>Guest Instructor · Three LA 437 GIS lab sessions, Fall 2026</p></article>
+        </div>
       </div>
-      <div class="award-item">
-        <div class="award-year">2019</div>
-        <div class="award-info"><h4><a href="https://www.asla.org/awards-events-main-landing/honors-awards/pro-student-awards/2019-student-awards/686004" target="_blank" style="color: var(--black); text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.15); transition: border-color 0.2s;">ASLA National Honor Award: Student Collaboration</a></h4><p>"Before the City, There Was the Sand: Designing Rainwater in Calumet City for a Resilient Calumet TERRAIN"</p></div>
+    </section>
+
+    <section id="presentations" aria-labelledby="presentations-title">
+      <div class="wrap">
+        <span class="eyebrow">Presentations</span><h2 class="section-title" id="presentations-title">Sharing ideas across research and practice.</h2>
+        <div class="presentations-list">
+          <article class="presentation">
+            <div><span class="tag">ACSP 2026 · Pittsburgh, Pennsylvania</span><h3>From Model Outputs to Planning Layers</h3><p>A planning support workflow for coastal adaptation in Dalian, exploring how different planning rules can direct residential growth inland while retaining space for commercial development.</p><p class="pres-meta">Association of Collegiate Schools of Planning · October 2026</p><a class="text-link" href="documents/ACSP2026_Pang_Dalian.pdf" target="_blank" rel="noopener noreferrer">View presentation slides ↗</a></div>
+            <a class="slide-preview" href="documents/ACSP2026_Pang_Dalian.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open ACSP 2026 presentation PDF"><img src="assets/acsp-2026.webp" width="1200" height="675" alt="Title slide of From Model Outputs to Planning Layers, ACSP 2026." loading="lazy"></a>
+          </article>
+          <article class="presentation">
+            <div><span class="tag">CELA 2026 · Cincinnati, Ohio</span><h3>From Scenarios to Sections</h3><p>A parameter framework for sea level rise–responsive design, examining how climate scenarios can inform decisions about elevation, width, timing, and ecological conditions.</p><p class="pres-meta">Council of Educators in Landscape Architecture · March 2026</p><a class="text-link" href="documents/CELA_Pang_2026.pdf" target="_blank" rel="noopener noreferrer">View presentation slides ↗</a></div>
+            <a class="slide-preview" href="documents/CELA_Pang_2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CELA 2026 presentation PDF"><img src="assets/cela-2026.webp" width="1200" height="675" alt="Title slide of From Scenarios to Sections, CELA 2026." loading="lazy"></a>
+          </article>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="cv-section" id="cv">
-  <div class="section-inner reveal" style="padding: 20px 0;">
-    <div class="section-label">Curriculum Vitae</div>
-    <div class="section-title">The full picture.</div>
-    <div class="section-subtitle">Education, publications, research, teaching, and professional experience.</div>
-    <a href="Pang_Bo_CV.pdf" target="_blank" class="btn btn-primary">Download CV <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></a>
-  </div>
-</section>
+    <section class="recognition" id="awards" aria-labelledby="awards-title">
+      <div class="wrap"><span class="eyebrow">Recognition</span><h2 class="section-title" id="awards-title">Awards &amp; honors</h2>
+        <div class="awards-list">
+          <article class="award"><span class="year">2026</span><div><h3>Conference Travel Scholarship</h3><p>Landscape Architecture Executive Fund, UIUC</p></div></article>
+          <article class="award"><span class="year">2020</span><div><h3>Sigma Lambda Alpha Honor Society</h3><p>Psi Chapter</p></div></article>
+          <article class="award"><span class="year">2019</span><div><h3><a href="https://www.asla.org/awards-events-main-landing/honors-awards/pro-student-awards/2019-student-awards/686004" target="_blank" rel="noopener noreferrer">ASLA National Honor Award · Student Collaboration ↗</a></h3><p>“Before the City, There Was the Sand: Designing Rainwater in Calumet City for a Resilient Calumet TERRAIN”</p></div></article>
+        </div>
+      </div>
+    </section>
 
-<section class="contact" id="contact">
-  <div class="section-inner reveal">
-    <div class="section-label">Contact</div>
-    <div class="section-title">Let's connect.</div>
-    <div class="section-subtitle" style="margin: 16px auto 0;">For research, teaching, and collaboration inquiries, please get in touch.</div>
-    <div class="contact-links">
-      <a href="mailto:bp4&#64;illinois.edu" class="contact-link">
-        <div class="icon-circle"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></div>
-        <span class="link-label">bp4&#64;illinois.edu</span>
-      </a>
-      <a href="https://www.linkedin.com/in/bo-pang-2aa882184/" target="_blank" class="contact-link">
-        <div class="icon-circle"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
-        <span class="link-label">LinkedIn</span>
-      </a>
-      <a href="https://scholar.google.com/citations?hl=en&amp;user=FQl8Q5EAAAAJ" target="_blank" class="contact-link">
-        <div class="icon-circle"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.62 48.62 0 0112 20.904a48.62 48.62 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.636 50.636 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg></div>
-        <span class="link-label">Google Scholar</span>
-      </a>
-    </div>
-  </div>
-</section>
+    <section class="cv-section" id="cv" aria-labelledby="cv-title"><div class="wrap cv-inner"><div><span class="eyebrow">Curriculum vitae</span><h2 class="section-title" id="cv-title">Research, teaching, and experience.</h2><p>My academic appointments, publications, teaching, and professional activities.</p></div><a class="btn" href="documents/Bo_Pang_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div></section>
 
-<footer><p>© 2026 Bo Pang · Built with purpose.</p></footer>
+    <section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap"><span class="eyebrow">Contact</span><h2 class="section-title" id="contact-title">Let’s connect.</h2><p class="intro">I welcome conversations about research, teaching, and collaboration<br>in landscape architecture, climate adaptation, and human health.</p><div class="contact-links"><a href="mailto:bp4@illinois.edu">bp4@illinois.edu</a><a href="https://scholar.google.com/citations?hl=en&amp;user=FQl8Q5EAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a><a href="https://www.linkedin.com/in/bo-pang-2aa882184/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><p class="affiliation">Department of Landscape Architecture<br>University of Illinois Urbana-Champaign</p></div></section>
+  </main>
 
-<script>
-// Reveal
-document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('animated'); });
-var observer = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
-setTimeout(function() { document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); }); }, 1500);
-window.addEventListener('scroll', function() { document.getElementById('nav').style.background = window.scrollY > 50 ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.82)'; });
-function openModal(id) { document.getElementById('modal-' + id).classList.add('active'); document.body.style.overflow = 'hidden'; }
-function closeModal() { document.querySelectorAll('.modal-overlay').forEach(function(m) { m.classList.remove('active'); }); document.body.style.overflow = ''; }
-document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
-</script>
+  <footer><div class="wrap"><span>© 2026 Bo Pang</span><span>Updated October 2026</span></div></footer>
+
+  <dialog id="dialog-dalian" aria-labelledby="dalian-title"><button class="dialog-close" type="button" aria-label="Close research details">×</button><span class="tag">Coastal adaptation · Dalian, China</span><h2 id="dalian-title">From model outputs to planning choices</h2><p>My Dalian research connects the Land Use Evolution and Impact Assessment model with coastal flood screening and spatial planning rules. The earlier study tested how wetland protection and landscape interventions affect simulated development.</p><p>The 2026 study translates these outputs into planning layers and compares business as usual, selective adaptation, and a strong conservation benchmark under the same land demand inputs. Under the model assumptions, selective adaptation accommodates residential demand outside the 5 km coastal belt while retaining about two-thirds of the business as usual commercial allocation.</p><p>The results help identify planning options and locations for further investigation. Distance from the coast describes development location; it does not establish flood safety. The planning layers support screening and discussion, with infrastructure, ecological conditions, and the need for coastal access requiring further assessment.</p><div class="dialog-links"><a href="documents/Pang_Deal_2026_Planning_Layers_Dalian.pdf" target="_blank" rel="noopener noreferrer">2026 planning layers paper ↗</a><a href="https://www.mdpi.com/2071-1050/18/1/370" target="_blank" rel="noopener noreferrer">Earlier modeling study ↗</a><a href="documents/ACSP2026_Pang_Dalian.pdf" target="_blank" rel="noopener noreferrer">ACSP slides ↗</a></div></dialog>
+  <dialog id="dialog-wetland" aria-labelledby="wetland-title"><button class="dialog-close" type="button" aria-label="Close research details">×</button><span class="tag">Wetland ecosystems · Illinois</span><h2 id="wetland-title">Wetland evidence for conservation planning</h2><p>Through the Illinois Natural and Working Lands initiative, I study wetland carbon dynamics, ecosystem services, habitat condition, and conservation priorities.</p><p>The 2026 ecosystem accounting framework organizes wetland evidence on a statewide 30 m grid. It links wetland extent with floristic condition estimates informed by 244 monitoring sites, service specific physical models, and protection status.</p><p>Monetary service proxies and the nonmonetary habitat condition account remain separate. This preserves the meaning of each measure while making the layers useful for statewide screening and comparisons among wetland categories. Within the classified domain, 70.1% of vegetated wetland area falls in the lowest protection tier.</p><p>This work builds on my earlier analysis of wetland carbon dynamics and supports conversations with planners and conservation stakeholders about where further assessment and action may be most useful.</p><div class="dialog-links"><a href="documents/Pang_Deal_2026_Wetland_Ecosystem_Accounting.pdf" target="_blank" rel="noopener noreferrer">2026 ecosystem accounting paper ↗</a><a href="https://www.mdpi.com/2071-1050/16/24/11184" target="_blank" rel="noopener noreferrer">2024 carbon dynamics paper ↗</a></div></dialog>
+  <dialog id="dialog-translation" aria-labelledby="translation-title"><button class="dialog-close" type="button" aria-label="Close research details">×</button><span class="tag">Climate evidence · Design practice</span><h2 id="translation-title">How climate knowledge becomes design guidance</h2><p>My synthesis of 123 coastal landscape projects examines how climate evidence is incorporated into design practice. The analysis identifies a recurring gap between acknowledging climate change and specifying what that evidence means for design.</p><p>I use this work to investigate the steps that connect environmental scenarios with design parameters, spatial rules, implementation, and evaluation. My CELA 2026 presentation explores a framework for translating sea level rise scenarios into decisions about elevation, width, timing, and ecological conditions.</p><p>My continuing research asks how these connections can remain explicit and usable across different scales of landscape planning and design.</p><div class="dialog-links"><a href="https://www.mdpi.com/2073-445X/14/9/1709" target="_blank" rel="noopener noreferrer">2025 coastal project synthesis ↗</a><a href="documents/CELA_Pang_2026.pdf" target="_blank" rel="noopener noreferrer">CELA slides ↗</a></div></dialog>
+  <dialog id="dialog-geodesign" aria-labelledby="geodesign-title"><button class="dialog-close" type="button" aria-label="Close research details">×</button><span class="tag">Geodesign · Flood vulnerability</span><h2 id="geodesign-title">Spatial analysis for collaborative decisions</h2><p>My review examines the use of geodesign processes in managing flood vulnerability. It considers how spatial analysis can be brought into planning and design workflows so that environmental evidence is accessible to people evaluating landscape change.</p><p>This interest also shapes my teaching. I use the geodesign framework to help students move between analysis, scenario comparison, and design proposals, and to explain the evidence behind their decisions.</p><div class="dialog-links"><a href="https://www.mdpi.com/2073-445X/13/6/723" target="_blank" rel="noopener noreferrer">2024 geodesign review ↗</a></div></dialog>
+
+  <script>
+    (() => {
+      'use strict';
+      const nav = document.querySelector('.site-nav');
+      const toggle = document.querySelector('.menu-toggle');
+      const setMenu = (open) => {
+        nav.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? 'Close' : 'Menu';
+      };
+      toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('click', event => { if (!nav.contains(event.target)) setMenu(false); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); } });
+      window.matchMedia('(min-width:801px)').addEventListener('change', event => { if(event.matches) setMenu(false); });
+
+      document.querySelectorAll('[data-dialog]').forEach(button => {
+        button.addEventListener('click', () => document.getElementById('dialog-' + button.dataset.dialog).showModal());
+      });
+      document.querySelectorAll('dialog').forEach(dialog => {
+        dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+        });
+      });
+
+      const filters = Array.from(document.querySelectorAll('.filter'));
+      const papers = Array.from(document.querySelectorAll('.publication'));
+      filters.forEach(button => button.addEventListener('click', () => {
+        const year = button.dataset.year;
+        let visible = 0;
+        filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+        papers.forEach(paper => {
+          paper.hidden = year !== 'all' && paper.dataset.year !== year;
+          if (!paper.hidden) visible++;
+        });
+        document.querySelector('.pub-status').textContent = visible + ' publications' + (year === 'all' ? '' : ' · ' + year);
+      }));
+    })();
+  </script>
 </body>
 </html>
