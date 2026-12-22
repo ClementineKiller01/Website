@@ -105,7 +105,7 @@
     .filters { display:flex; gap:7px; margin-top:34px; flex-wrap:wrap; }
     .filter { border:1px solid var(--line); background:white; color:var(--muted); font-size:13px; padding:7px 18px; border-radius:100px; cursor:pointer; }
     .filter[aria-pressed="true"] { color:white; background:var(--ink); border-color:var(--ink); }
-    .pub-status { color:var(--muted); font-size:12px; margin:14px 0 3px; }
+    .pub-status { color:var(--muted); font-size:14px; margin:14px 0 3px; }
     .publication { display:grid; grid-template-columns:78px 1fr; gap:22px; padding:29px 0; border-bottom:1px solid var(--line); }
     .publication[hidden] { display:none; }
     .pub-year { font-size:13px; color:var(--muted); padding-top:3px; }
@@ -324,8 +324,8 @@
           </div>
         </div>
         <div class="ongoing">
-          <span class="eyebrow">Related work in progress</span>
-          <div><h3>Nature based solutions, climate, and mental health</h3><p>I am also developing a systematic review of landscape and spatial evidence on nature based solutions for climate related mental health and well-being. The review examines interventions, pathways, and measures of health in the context of heat, flooding, and coastal hazards.</p></div>
+          <span class="eyebrow">Related manuscript · Under review</span>
+          <div><h3>Nature based solutions, climate, and mental health</h3><p>My systematic review examines landscape and spatial evidence on nature based solutions for climate related mental health and well-being. It considers interventions, pathways, and health measures in the context of heat, flooding, and coastal hazards. The manuscript is under review.</p></div>
         </div>
       </div>
     </section>
@@ -334,31 +334,31 @@
       <div class="wrap">
         <span class="eyebrow">Research</span>
         <h2 class="section-title" id="research-title">Making environmental evidence<br>usable in planning and design.</h2>
-        <p class="intro">My research develops spatial information and tests planning approaches that help connect climate and ecological knowledge with decisions on the ground.</p>
+        <p class="intro">I connect environmental science with decisions about land use, wetland restoration, and climate adaptation. My current research also examines how neighborhood landscapes relate to heat exposure and human health.</p>
         <div class="research-grid">
+          <article class="research-card">
+            <span class="tag">Environmental evidence · Landscape design</span>
+            <h3>Carrying evidence<br>into landscape design</h3>
+            <p>I examine how environmental analysis becomes design guidance. My 2026 paper proposes a framework for tracing evidence through design specifications and evaluation in water-centric landscapes.</p>
+            <button class="card-button" type="button" data-dialog="translation" aria-haspopup="dialog">Explore the research</button>
+          </article>
+          <article class="research-card">
+            <span class="tag">Wetland ecosystems · Illinois</span>
+            <h3>Wetland conservation<br>and restoration</h3>
+            <p>I develop spatial ecosystem accounts to compare wetland condition, services, and protection gaps. My ongoing work connects statewide restoration suitability with design possibilities at individual sites.</p>
+            <button class="card-button" type="button" data-dialog="wetland" aria-haspopup="dialog">Explore the research</button>
+          </article>
           <article class="research-card">
             <span class="tag">Coastal adaptation · Dalian, China</span>
             <h3>From model outputs<br>to planning choices</h3>
             <p>I translate land use model outputs into planning layers and test how different rules for residential and commercial growth change where future development is allocated.</p>
-            <button class="card-button" type="button" data-dialog="dalian" aria-haspopup="dialog">Explore the research <span aria-hidden="true">↗</span></button>
-          </article>
-          <article class="research-card">
-            <span class="tag">Wetland ecosystems · Illinois</span>
-            <h3>Wetland evidence for<br>conservation planning</h3>
-            <p>I bring wetland extent, condition, ecosystem services, and protection status into a consistent spatial framework for comparing conservation and restoration priorities.</p>
-            <button class="card-button" type="button" data-dialog="wetland" aria-haspopup="dialog">Explore the research <span aria-hidden="true">↗</span></button>
-          </article>
-          <article class="research-card">
-            <span class="tag">Climate evidence · Design practice</span>
-            <h3>How climate knowledge<br>becomes design guidance</h3>
-            <p>A synthesis of 123 coastal landscape projects examines how climate evidence enters design decisions. It informs my continuing work on translating scenarios into parameters and implementation guidance.</p>
-            <button class="card-button" type="button" data-dialog="translation" aria-haspopup="dialog">Explore the research <span aria-hidden="true">↗</span></button>
+            <button class="card-button" type="button" data-dialog="dalian" aria-haspopup="dialog">Explore the research</button>
           </article>
           <article class="research-card">
             <span class="tag">Geodesign · Flood vulnerability</span>
             <h3>Spatial analysis for<br>collaborative decisions</h3>
             <p>I examine how geodesign processes connect flood vulnerability analysis with the needs of planners, designers, and communities evaluating landscape change.</p>
-            <button class="card-button" type="button" data-dialog="geodesign" aria-haspopup="dialog">Explore the research <span aria-hidden="true">↗</span></button>
+            <button class="card-button" type="button" data-dialog="geodesign" aria-haspopup="dialog">Explore the research</button>
           </article>
         </div>
       </div>
@@ -366,12 +366,16 @@
 
     <section id="publications" aria-labelledby="publications-title">
       <div class="wrap">
-        <div class="section-head"><div><span class="eyebrow">Publications</span><h2 class="section-title" id="publications-title">Peer reviewed research.</h2></div><a class="text-link" href="https://scholar.google.com/citations?hl=en&amp;user=FQl8Q5EAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a></div>
-        <div class="filters" role="group" aria-label="Filter publications by year">
+        <div class="section-head"><div><span class="eyebrow">Publications</span><h2 class="section-title" id="publications-title">Publications and dissertation.</h2></div><a class="text-link" href="https://scholar.google.com/citations?hl=en&amp;user=FQl8Q5EAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a></div>
+        <div class="filters" role="group" aria-label="Filter journal articles by year">
           <button type="button" class="filter" data-year="all" aria-pressed="true">All</button><button type="button" class="filter" data-year="2026" aria-pressed="false">2026</button><button type="button" class="filter" data-year="2025" aria-pressed="false">2025</button><button type="button" class="filter" data-year="2024" aria-pressed="false">2024</button>
         </div>
-        <p class="pub-status" aria-live="polite">6 publications</p>
+        <p class="pub-status" aria-live="polite">7 peer reviewed journal articles</p>
         <div class="publication-list">
+          <article class="publication" data-year="2026">
+            <div class="pub-year">2026<br><span class="new-paper">Recent</span></div>
+            <div><h3>Carrying Evidence into Design: Translation Infrastructure for Water-Centric Landscape Architecture</h3><p class="pub-meta">Pang, B., Lemon, K., &amp; Deal, B. · <em>Sustainability</em>, 18(21), 11032</p><div class="pub-links"><a href="https://doi.org/10.3390/su182111032" target="_blank" rel="noopener noreferrer">Journal article</a></div></div>
+          </article>
           <article class="publication" data-year="2026">
             <div class="pub-year">2026<br><span class="new-paper">Recent</span></div>
             <div><h3>Translating Fragmented Wetland Evidence into Consistent Spatial Metrics for Planning: An Ecosystem Accounting Framework for Assessing Wetlands from a Multi-Scalar Perspective</h3><p class="pub-meta">Pang, B., &amp; Deal, B. · <em>Sustainability</em>, 18(15), 8013</p><div class="pub-links"><a href="documents/Pang_Deal_2026_Wetland_Ecosystem_Accounting.pdf" target="_blank" rel="noopener noreferrer">Read PDF ↗</a><a href="https://doi.org/10.3390/su18158013" target="_blank" rel="noopener noreferrer">Journal article ↗</a></div></div>
@@ -396,6 +400,10 @@
             <div class="pub-year">2024</div>
             <div><h3>A Review on the Use of Geodesign Processes in Managing Flood Vulnerability</h3><p class="pub-meta">Pang, B., &amp; Deal, B. · <em>Land</em>, 13(6), 723</p><div class="pub-links"><a href="https://www.mdpi.com/2073-445X/13/6/723" target="_blank" rel="noopener noreferrer">Journal article ↗</a></div></div>
           </article>
+        </div>
+        <div class="ongoing dissertation" id="dissertation">
+          <span class="eyebrow">Doctoral dissertation · 2026</span>
+          <div><h3>Evidence to Implementation: Translating Environmental Science into Actionable Design Strategies for Climate Adaptation and Mitigation in Water-Centric Landscapes</h3><p>Bo Pang · Ph.D. in Landscape Architecture<br>University of Illinois Urbana-Champaign · Advisor: Brian Deal</p><div class="pub-links"><a href="https://landarch.illinois.edu/programs/phd-program/" target="_blank" rel="noopener noreferrer">UIUC dissertation listing</a></div></div>
         </div>
       </div>
     </section>
@@ -445,8 +453,8 @@
   <footer><div class="wrap"><span>© 2026 Bo Pang</span><span>Updated December 2026</span></div></footer>
 
   <dialog id="dialog-dalian" aria-labelledby="dalian-title"><button class="dialog-close" type="button" aria-label="Close research details">×</button><span class="tag">Coastal adaptation · Dalian, China</span><h2 id="dalian-title">From model outputs to planning choices</h2><p>My Dalian research connects the Land Use Evolution and Impact Assessment model with coastal flood screening and spatial planning rules. The earlier study tested how wetland protection and landscape interventions affect simulated development.</p><p>The 2026 study translates these outputs into planning layers and compares business as usual, selective adaptation, and a strong conservation benchmark under the same land demand inputs. Under the model assumptions, selective adaptation accommodates residential demand outside the 5 km coastal belt while retaining about two-thirds of the business as usual commercial allocation.</p><p>The results help identify planning options and locations for further investigation. Distance from the coast describes development location; it does not establish flood safety. The planning layers support screening and discussion, with infrastructure, ecological conditions, and the need for coastal access requiring further assessment.</p><div class="dialog-links"><a href="documents/Pang_Deal_2026_Planning_Layers_Dalian.pdf" target="_blank" rel="noopener noreferrer">2026 planning layers paper ↗</a><a href="https://www.mdpi.com/2071-1050/18/1/370" target="_blank" rel="noopener noreferrer">Earlier modeling study ↗</a><a href="documents/ACSP2026_Pang_Dalian.pdf" target="_blank" rel="noopener noreferrer">ACSP slides ↗</a></div></dialog>
-  <dialog id="dialog-wetland" aria-labelledby="wetland-title"><button class="dialog-close" type="button" aria-label="Close research details">×</button><span class="tag">Wetland ecosystems · Illinois</span><h2 id="wetland-title">Wetland evidence for conservation planning</h2><p>Through the Illinois Natural and Working Lands initiative, I study wetland carbon dynamics, ecosystem services, habitat condition, and conservation priorities.</p><p>The 2026 ecosystem accounting framework organizes wetland evidence on a statewide 30 m grid. It links wetland extent with floristic condition estimates informed by 244 monitoring sites, service specific physical models, and protection status.</p><p>Monetary service proxies and the nonmonetary habitat condition account remain separate. This preserves the meaning of each measure while making the layers useful for statewide screening and comparisons among wetland categories. Within the classified domain, 70.1% of vegetated wetland area falls in the lowest protection tier.</p><p>This work builds on my earlier analysis of wetland carbon dynamics and supports conversations with planners and conservation stakeholders about where further assessment and action may be most useful.</p><div class="dialog-links"><a href="documents/Pang_Deal_2026_Wetland_Ecosystem_Accounting.pdf" target="_blank" rel="noopener noreferrer">2026 ecosystem accounting paper ↗</a><a href="https://www.mdpi.com/2071-1050/16/24/11184" target="_blank" rel="noopener noreferrer">2024 carbon dynamics paper ↗</a></div></dialog>
-  <dialog id="dialog-translation" aria-labelledby="translation-title"><button class="dialog-close" type="button" aria-label="Close research details">×</button><span class="tag">Climate evidence · Design practice</span><h2 id="translation-title">How climate knowledge becomes design guidance</h2><p>My synthesis of 123 coastal landscape projects examines how climate evidence is incorporated into design practice. The analysis identifies a recurring gap between acknowledging climate change and specifying what that evidence means for design.</p><p>I use this work to investigate the steps that connect environmental scenarios with design parameters, spatial rules, implementation, and evaluation. My CELA 2026 presentation explores a framework for translating sea level rise scenarios into decisions about elevation, width, timing, and ecological conditions.</p><p>My continuing research asks how these connections can remain explicit and usable across different scales of landscape planning and design.</p><div class="dialog-links"><a href="https://www.mdpi.com/2073-445X/14/9/1709" target="_blank" rel="noopener noreferrer">2025 coastal project synthesis ↗</a><a href="documents/CELA_Pang_2026.pdf" target="_blank" rel="noopener noreferrer">CELA slides ↗</a></div></dialog>
+  <dialog id="dialog-wetland" aria-labelledby="wetland-title"><button class="dialog-close" type="button" aria-label="Close research details">×</button><span class="tag">Wetland ecosystems · Illinois</span><h2 id="wetland-title">Wetland conservation and restoration</h2><p>Through the Illinois Natural and Working Lands initiative, I study wetland carbon dynamics, ecosystem services, habitat condition, and conservation priorities.</p><p>The 2026 ecosystem accounting framework organizes wetland evidence on a statewide 30 m grid. It links wetland extent with floristic condition estimates informed by 244 monitoring sites, service specific physical models, and protection status.</p><p>Monetary service proxies and the nonmonetary habitat condition account remain separate. This preserves the meaning of each measure while making the layers useful for statewide screening and comparisons among wetland categories. Within the classified domain, 70.1% of vegetated wetland area falls in the lowest protection tier.</p><p>Current research extends this work to wetland restoration. I am examining how statewide suitability assessments can guide site selection and reveal design possibilities that depend on local landscape conditions. This manuscript is in preparation.</p><div class="dialog-links"><a href="documents/Pang_Deal_2026_Wetland_Ecosystem_Accounting.pdf" target="_blank" rel="noopener noreferrer">2026 ecosystem accounting paper ↗</a><a href="https://www.mdpi.com/2071-1050/16/24/11184" target="_blank" rel="noopener noreferrer">2024 carbon dynamics paper ↗</a></div></dialog>
+  <dialog id="dialog-translation" aria-labelledby="translation-title"><button class="dialog-close" type="button" aria-label="Close research details">×</button><span class="tag">Environmental evidence · Landscape design</span><h2 id="translation-title">Carrying evidence into landscape design</h2><p>My 2026 paper with Kelley Lemon and Brian Deal proposes a framework for tracing environmental evidence through a landscape design process. It draws on four published studies from our research program.</p><p>The framework follows five stages: scientific evidence, procedural frameworks, translation artifacts, design specifications, and testing or evaluation. It asks whether the reasoning behind a design choice remains visible as evidence moves between these stages. The complete pathway has not yet been independently validated.</p><p>This work builds on my 2025 synthesis of coastal interventions. A related manuscript on sea level rise evidence and coastal design decisions is under review.</p><div class="dialog-links"><a href="https://doi.org/10.3390/su182111032" target="_blank" rel="noopener noreferrer">2026 translation framework</a><a href="https://www.mdpi.com/2073-445X/14/9/1709" target="_blank" rel="noopener noreferrer">2025 coastal synthesis</a><a href="documents/CELA_Pang_2026.pdf" target="_blank" rel="noopener noreferrer">CELA slides</a></div></dialog>
   <dialog id="dialog-geodesign" aria-labelledby="geodesign-title"><button class="dialog-close" type="button" aria-label="Close research details">×</button><span class="tag">Geodesign · Flood vulnerability</span><h2 id="geodesign-title">Spatial analysis for collaborative decisions</h2><p>My review examines the use of geodesign processes in managing flood vulnerability. It considers how spatial analysis can be brought into planning and design workflows so that environmental evidence is accessible to people evaluating landscape change.</p><p>This interest also shapes my teaching. I use the geodesign framework to help students move between analysis, scenario comparison, and design proposals, and to explain the evidence behind their decisions.</p><div class="dialog-links"><a href="https://www.mdpi.com/2073-445X/13/6/723" target="_blank" rel="noopener noreferrer">2024 geodesign review ↗</a></div></dialog>
 
   <script>
@@ -487,7 +495,7 @@
           paper.hidden = year !== 'all' && paper.dataset.year !== year;
           if (!paper.hidden) visible++;
         });
-        document.querySelector('.pub-status').textContent = visible + ' publications' + (year === 'all' ? '' : ' · ' + year);
+        document.querySelector('.pub-status').textContent = visible + ' peer reviewed journal articles' + (year === 'all' ? '' : ' · ' + year);
       }));
     })();
   </script>
